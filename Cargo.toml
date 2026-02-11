@@ -2,11 +2,13 @@
 name = "tree-sitter-svelte-next"
 version = "0.1.0"
 edition = "2024"
-license = "MIT"
+license = "MIT or Apache-2.0"
 description = "Svelte grammar for tree-sitter, compatible with tree-sitter 0.25+"
 keywords = ["tree-sitter", "svelte", "parsing", "syntax", "grammar"]
 categories = ["parsing", "text-editors"]
 include = ["src/*", "queries/*", "build.rs", "LICENSE"]
+repository = "https://github.com/PRRPCHT/tree-sitter-svelte-next"
+homepage = "https://github.com/PRRPCHT/tree-sitter-svelte-next"
 
 [lib]
 path = "src/lib.rs"
