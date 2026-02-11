@@ -1,16 +1,4 @@
-//! Svelte language support for the [tree-sitter][] parsing library.
-//!
-//! ```
-//! let code = r#"<h1>Hello</h1>"#;
-//! let mut parser = tree_sitter::Parser::new();
-//! parser
-//!     .set_language(&tree_sitter_svelte_next::LANGUAGE.into())
-//!     .expect("Error loading Svelte parser");
-//! let tree = parser.parse(code, None).unwrap();
-//! assert!(!tree.root_node().has_error());
-//! ```
-//!
-//! [tree-sitter]: https://tree-sitter.github.io/
+//! Svelte language support for the [tree-sitter](https://tree-sitter.github.io/) parsing library.
 
 use tree_sitter_language::LanguageFn;
 
@@ -18,21 +6,19 @@ unsafe extern "C" {
     fn tree_sitter_svelte() -> *const ();
 }
 
-/// The tree-sitter [`LanguageFn`] for this grammar.
+/// The tree-sitter [`LanguageFn`] for the Svelte grammar.
 pub const LANGUAGE: LanguageFn = unsafe { LanguageFn::from_raw(tree_sitter_svelte) };
 
-/// The content of the [`node-types.json`][] file for this grammar.
-///
-/// [`node-types.json`]: https://tree-sitter.github.io/tree-sitter/using-parsers#static-node-types
+/// The content of the [`node-types.json`][] file for the Svelte grammar.
 pub const NODE_TYPES: &str = include_str!("node-types.json");
 
-/// The syntax highlighting query for this language.
+/// The syntax highlighting query for the Svelte grammar.
 pub const HIGHLIGHTS_QUERY: &str = include_str!("../queries/highlights.scm");
 
-/// The injections query for this language.
+/// The injections query for Svelte.
 pub const INJECTIONS_QUERY: &str = include_str!("../queries/injections.scm");
 
-/// The local-variable syntax highlighting query for this language.
+/// The local-variable syntax highlighting query for Svelte.
 pub const LOCALS_QUERY: &str = include_str!("../queries/locals.scm");
 
 #[cfg(test)]
