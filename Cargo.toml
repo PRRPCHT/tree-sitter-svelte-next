@@ -1,0 +1,21 @@
+[package]
+name = "tree-sitter-svelte-next"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "Svelte grammar for tree-sitter, compatible with tree-sitter 0.25+"
+keywords = ["tree-sitter", "svelte", "parsing", "syntax", "grammar"]
+categories = ["parsing", "text-editors"]
+include = ["src/*", "queries/*", "build.rs", "LICENSE"]
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+tree-sitter-language = "0.1.7"
+
+[build-dependencies]
+cc = "1.2.55"
+
+[dev-dependencies]
+tree-sitter = "0.26.5"
